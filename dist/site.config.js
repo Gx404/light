@@ -1,4 +1,5 @@
-// 自定义名称、文案和导航。siteUrl 可留空；备案信息按需填写。
+// 这里的内容会公开给访客。请把示例链接换成自己的完整 HTTP 或 HTTPS 地址。
+// name 用于页面和页脚，title 用于浏览器标签。siteUrl 可留空，icp 为 null 时隐藏备案信息。
 window.LIGHT_SITE = Object.freeze({
   name: 'Light',
   title: 'Light · 个人主页',

@@ -1,4 +1,6 @@
 .git
+.sites-runtime
+light-config
 .github
 .codex
 .agents

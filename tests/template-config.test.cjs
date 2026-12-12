@@ -51,6 +51,8 @@ test('default page uses generic branding and hides optional registration', () =>
   const r = render();
   assert.equal(r.ids.get('site-title').textContent, 'Light');
   assert.equal(r.document.title, 'Light · 个人主页');
+  assert.equal(r.config.siteUrl, '');
+  assert.equal(r.config.icp, null);
   assert.equal(r.ids.get('icp-link').hidden, true);
   assert.equal(r.ids.get('icp-separator').hidden, true);
   assert.equal(r.document.head.children.length, 0);
@@ -66,6 +68,7 @@ test('custom site URL and registration update metadata without HTML injection', 
     c.icp = { label: 'Example registration', url: 'https://example.org/registration' };
   });
   assert.equal(r.ids.get('site-title').textContent, '<b>My Home</b>');
+  assert.equal(r.document.title, 'My Home');
   assert.equal(r.ids.get('icp-link').hidden, false);
   assert.equal(r.ids.get('icp-separator').hidden, false);
   assert.equal(r.ids.get('icp-link').href, 'https://example.org/registration');
@@ -83,6 +86,15 @@ test('invalid URLs do not become navigation, metadata, or registration links', (
   assert.equal(r.ids.get('icp-link').hidden, true);
   assert.equal(r.ids.get('sites').children.length, 1);
   assert.equal(r.ids.get('sites').children[0].href, 'https://example.org/');
+});
+
+test('the HTML title and sharing metadata match the default configuration before JavaScript runs', () => {
+  const html = readFileSync(path.join(root, 'dist/index.html'), 'utf8');
+  const { config, document } = render();
+  assert.equal(html.match(/<title>([^<]+)<\/title>/)?.[1], document.title);
+  assert.equal(html.match(/<meta property="og:title" content="([^"]+)"/)?.[1], document.title);
+  assert.equal(html.match(/<meta property="og:description" content="([^"]+)"/)?.[1], config.description);
+  assert.equal(html.match(/<meta name="description" content="([^"]+)"/)?.[1], config.description);
 });
 
 test('no-script fallback has the same default navigation and no registration', () => {
